@@ -11,6 +11,9 @@ zabbix_export:
       vendor:
         name: Zabbix
         version: 7.0-2
+      templates:
+        - name: 'Template - Windows Terminal Server RDP'
+        - name: 'Template ICMP Ping'
       groups:
         - name: 'Zabbix servers'
       items:
@@ -49,9 +52,56 @@ zabbix_export:
           tags:
             - tag: component
               value: application
+        - uuid: c794b0ee2c5f4e17ab37f9abc3b06c35
+          name: 'File read bytes per second'
+          key: 'perf_counter[\2\16]'
+          history: 1w
+          value_type: FLOAT
+          units: Bps
+          description: 'Full counter name: \System\File Read Bytes/sec'
+          tags:
+            - tag: Application
+              value: Filesystems
+            - tag: Application
+              value: Performance
+        - uuid: cefb584583094e77bbdeb3d4c218b1ec
+          name: 'File write bytes per second'
+          key: 'perf_counter[\2\18]'
+          history: 1w
+          value_type: FLOAT
+          units: Bps
+          description: 'Full counter name: \System\File Write Bytes/sec'
+          tags:
+            - tag: Application
+              value: Filesystems
+            - tag: Application
+              value: Performance
+        - uuid: 8e852ebb602846a48c51b4009cfa9628
+          name: 'Average disk read queue length'
+          key: 'perf_counter[\234(_Total)\1402]'
+          history: 1w
+          value_type: FLOAT
+          description: 'Full counter name: \PhysicalDisk(_Total)\Avg. Disk Read Queue Length'
+          tags:
+            - tag: Application
+              value: Filesystems
+            - tag: Application
+              value: Performance
+        - uuid: cb060e574330481d9eb3c6f7e05ddac3
+          name: 'Average disk write queue length'
+          key: 'perf_counter[\234(_Total)\1404]'
+          history: 1w
+          value_type: FLOAT
+          description: 'Full counter name: \PhysicalDisk(_Total)\Avg. Disk Write Queue Length'
+          tags:
+            - tag: Application
+              value: Filesystems
+            - tag: Application
+              value: Performance
         - uuid: 5219a246de0641a89685a961cdd08c0b
           name: 'Cache bytes'
           key: 'perf_counter_en["\Memory\Cache Bytes"]'
+          status: DISABLED
           units: B
           description: 'Cache Bytes is the sum of the Memory\\System Cache Resident Bytes, Memory\\System Driver Resident Bytes, Memory\\System Code Resident Bytes, and Memory\\Pool Paged Resident Bytes counters. This counter displays the last observed value only; it is not an average.'
           tags:
@@ -197,6 +247,7 @@ zabbix_export:
           name: 'Context switches per second'
           key: 'perf_counter_en["\System\Context Switches/sec"]'
           value_type: FLOAT
+          status: DISABLED
           description: |
             Context Switches/sec is the combined rate at which all processors on the computer are switched from one thread to another.
             Context switches occur when a running thread voluntarily relinquishes the processor, is preempted by a higher priority ready thread, or switches between user-mode and privileged (kernel) mode to use an Executive or subsystem service.
@@ -460,6 +511,15 @@ zabbix_export:
                   value: capacity
                 - tag: scope
                   value: performance
+        - uuid: 24b66cf1a4a145459742db21af7067bf
+          name: 'Free virtual memory, in %'
+          key: 'vm.vmemory.size[pavailable]'
+          history: 1w
+          value_type: FLOAT
+          units: '%'
+          tags:
+            - tag: Application
+              value: Memory
         - uuid: 08b70a5b80fd435ba393e3deb3ca5adb
           name: 'Windows: Network interfaces WMI get'
           key: 'wmi.getall[root\cimv2,"select Name,Description,NetConnectionID,Speed,AdapterTypeId,NetConnectionStatus,GUID from win32_networkadapter where PhysicalAdapter=True and NetConnectionStatus>0"]'
