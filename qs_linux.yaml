@@ -39,19 +39,6 @@ zabbix_export:
           tags:
             - tag: component
               value: system
-        - uuid: 27c42cf180b44632b5d9b8b5788165b3
-          name: 'Version of Zabbix agent running'
-          key: agent.version
-          delay: 1h
-          value_type: CHAR
-          trends: '0'
-          preprocessing:
-            - type: DISCARD_UNCHANGED_HEARTBEAT
-              parameters:
-                - 1d
-          tags:
-            - tag: component
-              value: application
         - uuid: ef386d03ff2c42ffa236acd5215ad547
           name: 'Maximum number of open file descriptors'
           key: kernel.maxfiles
@@ -528,6 +515,8 @@ zabbix_export:
               description: 'For passive agents only, host availability is used with `{$AGENT.TIMEOUT}` as a time threshold.'
               manual_close: 'YES'
               tags:
+                - tag: IntraCategory
+                  value: '171'
                 - tag: IntraPriority
                   value: Critical
       discovery_rules:
